@@ -1,0 +1,28 @@
+1. collected_cases.npz
+   78 random products, 4x8x4 .. 2x256x2 outputs   1140 | identical bit patterns   1140 | zero results on the device      0 (negative zero 0)
+   200 random products, 1x8x1         outputs    200 | identical bit patterns    200 | zero results on the device      0 (negative zero 0)
+   +2^64, -2^64, 1 in 1x32x1          outputs   3000 | identical bit patterns   3000 | zero results on the device   2012 (negative zero 0)
+   +2^64, -2^64, 1 in 1x64x1          outputs   5000 | identical bit patterns   5000 | zero results on the device   3313 (negative zero 0)
+   +2^64, -2^64, 1 in 1x256x1         outputs   3000 | identical bit patterns   3000 | zero results on the device   2031 (negative zero 0)
+2. accumulation_groups.npz
+   +2^64, -2^64, 1 in 2x8x2           outputs    336 | identical bit patterns    336 | zero results on the device    240 (negative zero 0)
+   +2^64, -2^64, 1 in 2x12x2          outputs   1320 | identical bit patterns   1320 | zero results on the device    904 (negative zero 0)
+   +2^64, -2^64, 1 in 2x16x2          outputs   2500 | identical bit patterns   2500 | zero results on the device   1627 (negative zero 0)
+   +2^64, -2^64, 1 in 2x32x2          outputs   2500 | identical bit patterns   2500 | zero results on the device   1614 (negative zero 0)
+   +2^64, -2^64, 1 in 2x64x2          outputs   2500 | identical bit patterns   2500 | zero results on the device   1654 (negative zero 0)
+   +2^64, -2^64, 1 in 2x128x2         outputs   2500 | identical bit patterns   2500 | zero results on the device   1676 (negative zero 0)
+   +2^64, -2^64, 1 in 2x256x2         outputs   2500 | identical bit patterns   2499 | zero results on the device   1641 (negative zero 0)
+   +2^64, -2^64, 1 in 2x512x2         outputs   2500 | identical bit patterns   1665 | zero results on the device   1645 (negative zero 0)
+   +2^64, -2^64, 1 in 1x384x1         outputs   2500 | identical bit patterns   2500 | zero results on the device   1654 (negative zero 0)
+   +2^64, -2^64, 1 in 1x512x1         outputs   2500 | identical bit patterns   2500 | zero results on the device   1649 (negative zero 0)
+   +2^64, -2^64, 1 in 1x1024x1        outputs   2500 | identical bit patterns   2500 | zero results on the device   1648 (negative zero 0)
+3. accumulation_order_shapes.npz
+   +2^64, -2^64, 1 in 4x8x4           outputs   5376 | identical bit patterns   5376 | zero results on the device   3840 (negative zero 0)
+   +2^64, -2^64, 1 in 2x8x2           outputs   1344 | identical bit patterns   1344 | zero results on the device    960 (negative zero 0)
+   +2^64, -2^64, 1 in 1x8x4           outputs   1344 | identical bit patterns   1344 | zero results on the device    896 (negative zero 0)
+   +2^64, -2^64, 1 in 4x8x1           outputs   1344 | identical bit patterns   1344 | zero results on the device    896 (negative zero 0)
+   +2^64, -2^64, 1 in 2x16x2          outputs   2000 | identical bit patterns   2000 | zero results on the device   1348 (negative zero 0)
+   +2^64, -2^64, 1 in 8x8x8           outputs  21504 | identical bit patterns  21504 | zero results on the device  15360 (negative zero 0)
+   +2^64, -2^64, 1 in 16x8x16         outputs  86016 | identical bit patterns  86016 | zero results on the device  61440 (negative zero 0)
+   +2^64, -2^64, 1 in 3x8x5           outputs   5040 | identical bit patterns   5040 | zero results on the device   3600 (negative zero 0)
+total: 160464 outputs, 159628 with identical bit patterns, 836 different; 111648 zero results on the device, 0 of them negative zero

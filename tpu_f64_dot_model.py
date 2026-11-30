@@ -5,10 +5,11 @@ Stages, as they appear in the compiled program:
   1. storage      a float64 buffer is a pair of float32 (hi, lo): X64SplitLow -> hi, X64SplitHigh -> lo
   2. digits       each element becomes 8 float32 slices holding signed radix-256 digits; slice index = digit position mod 8;
                   the top position is q = floor((exponent(hi) + 1) / 8); positions q-6 .. q are kept, the eighth slice is zero
-  3. pairing      odd slices are scaled by 1/256 and pair sums S[u] = D[2u] + D[2u+1]/256 are formed (Karatsuba operands);
-                  everything is converted to bfloat16
+  3. pairing      E[u] = D[2u], O[u] = D[2u+1] / 256 (the odd slice scaled down by one digit) and the pair sum
+                  S[u] = E[u] + O[u] (Karatsuba operands); everything is converted to bfloat16
   4. products     for the 16 pairs (u, v): three bf16 convolutions with float32 accumulation
-                  P00 = D[2u].D[2v], P11 = D[2u+1].D[2v+1], PS = S[u].S[v]; the cross terms are 256 * (PS - P00 - P11);
+                  P00 = E[u].E[v], P11 = O[u].O[v], PS = S[u].S[v]; the cross terms are recovered by subtraction as
+                  256 * ((PS - P00) - P11), and the odd.odd part is restored as 65536 * P11;
                   inside one convolution the K products are added in float32 in an order that depends on the output
                   shape (see _device_order); an addend far below the others in its group is lost;
                   results are added into 8 float32 limbs, limb index = (slice_a + slice_b) mod 8
