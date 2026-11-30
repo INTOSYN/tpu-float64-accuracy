@@ -1,0 +1,34 @@
+jax 0.12.1 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+K=8: results seen [0.0, 1.0]; 1.0 survives in 112 of 336 placements
+    66.67%  sequential ascending (survives iff l > max(i, j))
+    66.67%  sequential descending (survives iff l < min(i, j))
+    33.33%  always
+    66.67%  never
+    80.95%  blocks of 2, then ascending over blocks: survives iff i, j in one block and (l in a later block or l after both in the block)
+    80.95%  blocks of 2 summed exactly, then ascending over blocks
+    95.24%  blocks of 4, then ascending over blocks: survives iff i, j in one block and (l in a later block or l after both in the block)
+    90.48%  blocks of 4 summed exactly, then ascending over blocks
+    66.67%  blocks of 8, then ascending over blocks: survives iff i, j in one block and (l in a later block or l after both in the block)
+    33.33%  blocks of 8 summed exactly, then ascending over blocks
+   100.00%  balanced binary tree over k (survives iff l lies outside the smallest aligned block holding i and j)
+   survive matrix for l (rows: i, cols: j), '.' = lost, digit = l values that survive (K=8):
+    ------ 234567 4567.. 4567.. ...... ...... ...... ......
+    234567 ------ 4567.. 4567.. ...... ...... ...... ......
+    4567.. 4567.. ------ 014567 ...... ...... ...... ......
+    4567.. 4567.. 014567 ------ ...... ...... ...... ......
+    ...... ...... ...... ...... ------ 012367 0123.. 0123..
+    ...... ...... ...... ...... 012367 ------ 0123.. 0123..
+    ...... ...... ...... ...... 0123.. 0123.. ------ 012345
+    ...... ...... ...... ...... 0123.. 0123.. 012345 ------
+K=16: results seen [0.0, 1.0]; 1.0 survives in 1120 of 3360 placements
+    66.67%  sequential ascending (survives iff l > max(i, j))
+    66.67%  sequential descending (survives iff l < min(i, j))
+    33.33%  always
+    66.67%  never
+    73.33%  blocks of 2, then ascending over blocks: survives iff i, j in one block and (l in a later block or l after both in the block)
+    73.33%  blocks of 2 summed exactly, then ascending over blocks
+    83.81%  blocks of 4, then ascending over blocks: survives iff i, j in one block and (l in a later block or l after both in the block)
+    82.86%  blocks of 4 summed exactly, then ascending over blocks
+    93.33%  blocks of 8, then ascending over blocks: survives iff i, j in one block and (l in a later block or l after both in the block)
+    86.67%  blocks of 8 summed exactly, then ascending over blocks
+   100.00%  balanced binary tree over k (survives iff l lies outside the smallest aligned block holding i and j)

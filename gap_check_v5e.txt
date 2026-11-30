@@ -1,0 +1,58 @@
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+10230 two-term products in one batched matmul: equal to the model 10230, equal to the exact value 9900
+3410 of them one at a time (p = 0): equal to the batched result 3410, equal to the model 3410
+large term 2^0 * 1, small term 2^(0-i) * 2^j. Columns: i | j with the small term lost | j with 255/256 of it returned | other wrong results
+   i=33 | -19..-17 | - | -
+   i=34 | -18..-17 | - | -
+   i=35 | -17 | - | -
+   i=41 | -11..-9 | - | -
+   i=42 | -10..-9 | - | -
+   i=43 | -9 | - | -
+   i=49 | -3..7 | 8..15 | -
+   i=50 | -2..7 | 8..15 | -
+   i=51 | -1..7 | 8..15 | -
+   i=52 | 0..7 | 8..15 | -
+   i=53 | 1..7 | 9..15 | -
+   i=54 | 2..7 | 10..15 | -
+   i=55 | 3..7 | 11..15 | -
+   i=56 | 4..7 | 12..15 | -
+   i=57 | 5..15 | - | -
+   i=58 | 6..15 | - | -
+   i=59 | 7..15 | - | -
+   i=60 | 8..15 | - | -
+   i=61 | 9..15 | - | -
+   i=62 | 10..15 | - | -
+   i=63 | 11..15 | - | -
+   i=64 | 12..15 | - | -
+   i=65 | 13..15 | - | -
+   i=66 | 14..15 | - | -
+   i=67 | 15 | - | -
+large term 2^3 * 1, small term 2^(3-i) * 2^j. Columns: i | j with the small term lost | j with 255/256 of it returned | other wrong results
+   i=52 | 0..7 | 8..15 | -
+   i=53 | 1..7 | 9..15 | -
+   i=54 | 2..7 | 10..15 | -
+   i=55 | 3..7 | 11..15 | -
+   i=56 | 4..7 | 12..15 | -
+   i=57 | 5..7 | 13..15 | -
+   i=58 | 6..7 | 14..15 | -
+   i=59 | 7 | 15 | -
+   i=60 | 8..15 | - | -
+   i=61 | 9..15 | - | -
+   i=62 | 10..15 | - | -
+   i=63 | 11..15 | - | -
+   i=64 | 12..15 | - | -
+   i=65 | 13..15 | - | -
+   i=66 | 14..15 | - | -
+   i=67 | 15 | - | -
+large term 2^7 * 1, small term 2^(7-i) * 2^j. Columns: i | j with the small term lost | j with 255/256 of it returned | other wrong results
+   i=56 | 4..7 | 12..15 | -
+   i=57 | 5..7 | 13..15 | -
+   i=58 | 6..7 | 14..15 | -
+   i=59 | 7 | 15 | -
+   i=64 | 12..15 | - | -
+   i=65 | 13..15 | - | -
+   i=66 | 14..15 | - | -
+   i=67 | 15 | - | -
+wrong results: 330 of 10230 | term lost: 230, largest lost term 2^-42 of the large one | term returned short by 1/256: 100, largest such term 2^-34 of the large one
+   [1, 2^-49] . [1, 2^15]: device 1.0000000000579803, elementwise 1.0000000000582077
+   [1, 2^-49] . [1, 2^7]: device 1.0, elementwise 1.0000000000002274

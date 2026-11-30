@@ -1,0 +1,32 @@
+tpu TPU v6 lite {'jax': '0.12.1', 'jaxlib': '0.12.1', 'libtpu': '0.0.53.2'}
+matmul custom_calls ['AllocateBuffer', 'X64Combine', 'X64SplitHigh', 'X64SplitLow']
+matmul ops {'convolution': 3, 'dot': 0, 'reduce': 0, 'while': 5}
+[program text of matmul omitted here, 820 lines; `compare_paths.py --hlo` prints it]
+mul_reduce custom_calls ['X64Combine', 'X64SplitHigh', 'X64SplitLow']
+mul_reduce ops {'convolution': 0, 'dot': 0, 'reduce': 1, 'while': 0}
+[program text of mul_reduce omitted here, 224 lines; `compare_paths.py --hlo` prints it]
+vector_dot custom_calls ['AllocateBuffer', 'X64Combine', 'X64SplitHigh', 'X64SplitLow']
+vector_dot ops {'convolution': 0, 'dot': 0, 'reduce': 3, 'while': 5}
+[program text of vector_dot omitted here, 735 lines; `compare_paths.py --hlo` prints it]
+single 48 reference 0x1.0000000000010p+0 {'matmul': '0x1.0000000000010p+0', 'mul_reduce': '0x1.0000000000010p+0', 'vector_dot': '0x1.0000000000010p+0'}
+split_sum 48 reference 0x1.0000000000010p+0 {'matmul': '0x1.0000000000010p+0', 'mul_reduce': '0x1.0000000000010p+0', 'vector_dot': '0x1.0000000000010p+0'}
+cancel 48 reference 0x1.0000000000000p-48 {'matmul': '0x1.0000000000000p-48', 'mul_reduce': '0x1.0000000000000p-48', 'vector_dot': '0x1.0000000000000p-48'}
+isolated 48 reference 0x1.0000000000000p-48 {'matmul': '0x1.0000000000000p-48', 'mul_reduce': '0x1.0000000000000p-48', 'vector_dot': '0x1.0000000000000p-48'}
+single 49 reference 0x1.0000000000008p+0 {'matmul': '0x1.0000000000000p+0', 'mul_reduce': '0x1.0000000000008p+0', 'vector_dot': '0x1.0000000000000p+0'}
+split_sum 49 reference 0x1.0000000000008p+0 {'matmul': '0x1.0000000000000p+0', 'mul_reduce': '0x1.0000000000008p+0', 'vector_dot': '0x1.0000000000000p+0'}
+cancel 49 reference 0x1.0000000000000p-49 {'matmul': '0x0.0p+0', 'mul_reduce': '0x1.0000000000000p-49', 'vector_dot': '0x0.0p+0'}
+isolated 49 reference 0x1.0000000000000p-49 {'matmul': '0x1.0000000000000p-49', 'mul_reduce': '0x1.0000000000000p-49', 'vector_dot': '0x1.0000000000000p-49'}
+single 50 reference 0x1.0000000000004p+0 {'matmul': '0x1.0000000000000p+0', 'mul_reduce': '0x1.0000000000004p+0', 'vector_dot': '0x1.0000000000000p+0'}
+split_sum 50 reference 0x1.0000000000004p+0 {'matmul': '0x1.0000000000000p+0', 'mul_reduce': '0x1.0000000000004p+0', 'vector_dot': '0x1.0000000000000p+0'}
+cancel 50 reference 0x1.0000000000000p-50 {'matmul': '0x0.0p+0', 'mul_reduce': '0x1.0000000000000p-50', 'vector_dot': '0x0.0p+0'}
+isolated 50 reference 0x1.0000000000000p-50 {'matmul': '0x1.0000000000000p-50', 'mul_reduce': '0x1.0000000000000p-50', 'vector_dot': '0x1.0000000000000p-50'}
+single 51 reference 0x1.0000000000002p+0 {'matmul': '0x1.0000000000000p+0', 'mul_reduce': '0x1.0000000000002p+0', 'vector_dot': '0x1.0000000000000p+0'}
+split_sum 51 reference 0x1.0000000000002p+0 {'matmul': '0x1.0000000000000p+0', 'mul_reduce': '0x1.0000000000002p+0', 'vector_dot': '0x1.0000000000000p+0'}
+cancel 51 reference 0x1.0000000000000p-51 {'matmul': '0x0.0p+0', 'mul_reduce': '0x1.0000000000000p-51', 'vector_dot': '0x0.0p+0'}
+isolated 51 reference 0x1.0000000000000p-51 {'matmul': '0x1.0000000000000p-51', 'mul_reduce': '0x1.0000000000000p-51', 'vector_dot': '0x1.0000000000000p-51'}
+single 52 reference 0x1.0000000000001p+0 {'matmul': '0x1.0000000000000p+0', 'mul_reduce': '0x1.0000000000001p+0', 'vector_dot': '0x1.0000000000000p+0'}
+split_sum 52 reference 0x1.0000000000001p+0 {'matmul': '0x1.0000000000000p+0', 'mul_reduce': '0x1.0000000000001p+0', 'vector_dot': '0x1.0000000000000p+0'}
+cancel 52 reference 0x1.0000000000000p-52 {'matmul': '0x0.0p+0', 'mul_reduce': '0x1.0000000000000p-52', 'vector_dot': '0x0.0p+0'}
+isolated 52 reference 0x1.0000000000000p-52 {'matmul': '0x1.0000000000000p-52', 'mul_reduce': '0x1.0000000000000p-52', 'vector_dot': '0x1.0000000000000p-52'}
+ULP offsets 0..32 1.0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 32, 32, 32, 32, 32, 32, 32, 32]
+ULP offsets 0..32 1.5 [0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 32, 32, 32, 32, 32, 32, 32, 32]

@@ -1,0 +1,29 @@
+cpu cpu {'jax': '0.12.1', 'jaxlib': '0.12.1', 'libtpu': '0.0.53.2'}
+matmul custom_calls []
+matmul ops {'convolution': 0, 'dot': 1, 'reduce': 0, 'while': 0}
+mul_reduce custom_calls []
+mul_reduce ops {'convolution': 0, 'dot': 0, 'reduce': 1, 'while': 0}
+vector_dot custom_calls []
+vector_dot ops {'convolution': 0, 'dot': 0, 'reduce': 1, 'while': 0}
+single 48 reference 0x1.0000000000010p+0 {'matmul': '0x1.0000000000010p+0', 'mul_reduce': '0x1.0000000000010p+0', 'vector_dot': '0x1.0000000000010p+0'}
+split_sum 48 reference 0x1.0000000000010p+0 {'matmul': '0x1.0000000000010p+0', 'mul_reduce': '0x1.0000000000010p+0', 'vector_dot': '0x1.0000000000010p+0'}
+cancel 48 reference 0x1.0000000000000p-48 {'matmul': '0x1.0000000000000p-48', 'mul_reduce': '0x1.0000000000000p-48', 'vector_dot': '0x1.0000000000000p-48'}
+isolated 48 reference 0x1.0000000000000p-48 {'matmul': '0x1.0000000000000p-48', 'mul_reduce': '0x1.0000000000000p-48', 'vector_dot': '0x1.0000000000000p-48'}
+single 49 reference 0x1.0000000000008p+0 {'matmul': '0x1.0000000000008p+0', 'mul_reduce': '0x1.0000000000008p+0', 'vector_dot': '0x1.0000000000008p+0'}
+split_sum 49 reference 0x1.0000000000008p+0 {'matmul': '0x1.0000000000008p+0', 'mul_reduce': '0x1.0000000000008p+0', 'vector_dot': '0x1.0000000000008p+0'}
+cancel 49 reference 0x1.0000000000000p-49 {'matmul': '0x1.0000000000000p-49', 'mul_reduce': '0x1.0000000000000p-49', 'vector_dot': '0x1.0000000000000p-49'}
+isolated 49 reference 0x1.0000000000000p-49 {'matmul': '0x1.0000000000000p-49', 'mul_reduce': '0x1.0000000000000p-49', 'vector_dot': '0x1.0000000000000p-49'}
+single 50 reference 0x1.0000000000004p+0 {'matmul': '0x1.0000000000004p+0', 'mul_reduce': '0x1.0000000000004p+0', 'vector_dot': '0x1.0000000000004p+0'}
+split_sum 50 reference 0x1.0000000000004p+0 {'matmul': '0x1.0000000000004p+0', 'mul_reduce': '0x1.0000000000004p+0', 'vector_dot': '0x1.0000000000004p+0'}
+cancel 50 reference 0x1.0000000000000p-50 {'matmul': '0x1.0000000000000p-50', 'mul_reduce': '0x1.0000000000000p-50', 'vector_dot': '0x1.0000000000000p-50'}
+isolated 50 reference 0x1.0000000000000p-50 {'matmul': '0x1.0000000000000p-50', 'mul_reduce': '0x1.0000000000000p-50', 'vector_dot': '0x1.0000000000000p-50'}
+single 51 reference 0x1.0000000000002p+0 {'matmul': '0x1.0000000000002p+0', 'mul_reduce': '0x1.0000000000002p+0', 'vector_dot': '0x1.0000000000002p+0'}
+split_sum 51 reference 0x1.0000000000002p+0 {'matmul': '0x1.0000000000002p+0', 'mul_reduce': '0x1.0000000000002p+0', 'vector_dot': '0x1.0000000000002p+0'}
+cancel 51 reference 0x1.0000000000000p-51 {'matmul': '0x1.0000000000000p-51', 'mul_reduce': '0x1.0000000000000p-51', 'vector_dot': '0x1.0000000000000p-51'}
+isolated 51 reference 0x1.0000000000000p-51 {'matmul': '0x1.0000000000000p-51', 'mul_reduce': '0x1.0000000000000p-51', 'vector_dot': '0x1.0000000000000p-51'}
+single 52 reference 0x1.0000000000001p+0 {'matmul': '0x1.0000000000001p+0', 'mul_reduce': '0x1.0000000000001p+0', 'vector_dot': '0x1.0000000000001p+0'}
+split_sum 52 reference 0x1.0000000000001p+0 {'matmul': '0x1.0000000000001p+0', 'mul_reduce': '0x1.0000000000001p+0', 'vector_dot': '0x1.0000000000001p+0'}
+cancel 52 reference 0x1.0000000000000p-52 {'matmul': '0x1.0000000000000p-52', 'mul_reduce': '0x1.0000000000000p-52', 'vector_dot': '0x1.0000000000000p-52'}
+isolated 52 reference 0x1.0000000000000p-52 {'matmul': '0x1.0000000000000p-52', 'mul_reduce': '0x1.0000000000000p-52', 'vector_dot': '0x1.0000000000000p-52'}
+ULP offsets 0..32 1.0 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+ULP offsets 0..32 1.5 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]

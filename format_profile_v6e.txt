@@ -1,0 +1,70 @@
+=== TPU
+jax 0.12.1 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+finfo(float64) as JAX reports it: max 1.7976931348623157e+308 tiny 2.2250738585072014e-308 eps 2.220446049250313e-16 nmant 52
+1. powers of two 2^e that survive a round trip: e from -149 to 127
+   below that they come back as [0.0] | above as [inf]
+   float32: max 2^128*(1-2^-24) = 3.4028234663852886e+38 | smallest normal 2^-126 | smallest subnormal 2^-149
+      3.4028234e+38 -> 3.4028233999999984e+38
+      3.4028236e+38 -> inf
+            3.5e+38 -> inf
+              1e+39 -> inf
+      1.1754944e-38 -> 1.1754943508222875e-38
+              1e-38 -> 9.999999350456404e-39
+              1e-40 -> 9.99994610111476e-41
+            1.5e-45 -> 1.401298464324817e-45
+              7e-46 -> 0.0
+2. bits kept for sparse values 2^e * (1 + 2^-j), by e
+   -150:0 -148:2 -146:4 -144:6 -142:8 -140:10 -138:12 -136:14 -134:16 -132:18 -130:20 -128:22 -126:24 -124:26 -122:28 -120:30 -118:32 -116:34 -114:36 -112:38 -110:40 -108:42 -106:44 -104:46 -102:48 -64:53 -32:53 0:53 32:53 64:53 100:53 120:53 126:53 127:53
+3. dense 53-bit significands scaled by 2^e: round-trip error in ULP (max / median), and worst case in bits kept
+   e= -140: max 4397754722633.0 ULP  median 2197601504013.5  -> at least 10 bits correct in the worst case; exact   0.0%
+   e= -130: max   4294102383.0 ULP  median 2152654911.0  -> at least 20 bits correct in the worst case; exact   0.0%
+   e= -120: max      4193837.0 ULP  median  2089114.0  -> at least 30 bits correct in the worst case; exact   0.0%
+   e= -110: max         4096.0 ULP  median     2058.5  -> at least 40 bits correct in the worst case; exact   0.0%
+   e= -100: max            8.0 ULP  median        3.0  -> at least 49 bits correct in the worst case; exact   9.5%
+   e=  -64: max            8.0 ULP  median        2.0  -> at least 49 bits correct in the worst case; exact  19.0%
+   e=    0: max            8.0 ULP  median        2.0  -> at least 49 bits correct in the worst case; exact  19.0%
+   e=   64: max            8.0 ULP  median        2.0  -> at least 49 bits correct in the worst case; exact  19.0%
+   e=  120: max            8.0 ULP  median        2.0  -> at least 49 bits correct in the worst case; exact  19.0%
+   e=  127: max            8.0 ULP  median        2.0  -> at least 49 bits correct in the worst case; exact  19.0%
+4. arithmetic whose exact result is an ordinary double
+   inputs on device      : [1e+20, 9.999999999999995e-21, 6.62607015000327e-34, inf, 3e+38, 1.2676506002282294e+30]
+   a * a                 : [nan, 0.0, 0.0, inf, nan, nan]
+   numpy (binary64)      : [1e+40, 1e-40, 4.390480563272102e-67, inf, 9.000000000000001e+76, 1.6069380442589903e+60]
+   exp(100.0)            : inf | numpy 2.6881171418161356e+43
+   1e30 * 1e30 / 1e30    : nan
+   matmul [[1e25]]@[[1e25]]: [[nan]]
+=== CPU control
+jax 0.12.1 [CpuDevice(id=0)]
+finfo(float64) as JAX reports it: max 1.7976931348623157e+308 tiny 2.2250738585072014e-308 eps 2.220446049250313e-16 nmant 52
+1. powers of two 2^e that survive a round trip: e from -1074 to 1023
+   below that they come back as [] | above as []
+   float32: max 2^128*(1-2^-24) = 3.4028234663852886e+38 | smallest normal 2^-126 | smallest subnormal 2^-149
+      3.4028234e+38 -> 3.4028234e+38
+      3.4028236e+38 -> 3.4028236e+38
+            3.5e+38 -> 3.5e+38
+              1e+39 -> 1e+39
+      1.1754944e-38 -> 1.1754944e-38
+              1e-38 -> 1e-38
+              1e-40 -> 1e-40
+            1.5e-45 -> 1.5e-45
+              7e-46 -> 7e-46
+2. bits kept for sparse values 2^e * (1 + 2^-j), by e
+   -150:53 -148:53 -146:53 -144:53 -142:53 -140:53 -138:53 -136:53 -134:53 -132:53 -130:53 -128:53 -126:53 -124:53 -122:53 -120:53 -118:53 -116:53 -114:53 -112:53 -110:53 -108:53 -106:53 -104:53 -102:53 -64:53 -32:53 0:53 32:53 64:53 100:53 120:53 126:53 127:53
+3. dense 53-bit significands scaled by 2^e: round-trip error in ULP (max / median), and worst case in bits kept
+   e= -140: max            0.0 ULP  median        0.0  -> at least 52 bits correct in the worst case; exact 100.0%
+   e= -130: max            0.0 ULP  median        0.0  -> at least 52 bits correct in the worst case; exact 100.0%
+   e= -120: max            0.0 ULP  median        0.0  -> at least 52 bits correct in the worst case; exact 100.0%
+   e= -110: max            0.0 ULP  median        0.0  -> at least 52 bits correct in the worst case; exact 100.0%
+   e= -100: max            0.0 ULP  median        0.0  -> at least 52 bits correct in the worst case; exact 100.0%
+   e=  -64: max            0.0 ULP  median        0.0  -> at least 52 bits correct in the worst case; exact 100.0%
+   e=    0: max            0.0 ULP  median        0.0  -> at least 52 bits correct in the worst case; exact 100.0%
+   e=   64: max            0.0 ULP  median        0.0  -> at least 52 bits correct in the worst case; exact 100.0%
+   e=  120: max            0.0 ULP  median        0.0  -> at least 52 bits correct in the worst case; exact 100.0%
+   e=  127: max            0.0 ULP  median        0.0  -> at least 52 bits correct in the worst case; exact 100.0%
+4. arithmetic whose exact result is an ordinary double
+   inputs on device      : [1e+20, 1e-20, 6.62607015e-34, 1e+200, 3e+38, 1.2676506002282294e+30]
+   a * a                 : [1e+40, 1e-40, 4.390480563272102e-67, inf, 9.000000000000001e+76, 1.6069380442589903e+60]
+   numpy (binary64)      : [1e+40, 1e-40, 4.390480563272102e-67, inf, 9.000000000000001e+76, 1.6069380442589903e+60]
+   exp(100.0)            : 2.6881171418161356e+43 | numpy 2.6881171418161356e+43
+   1e30 * 1e30 / 1e30    : 1.0000000000000002e+30
+   matmul [[1e25]]@[[1e25]]: [[1.0000000000000003e+50]]

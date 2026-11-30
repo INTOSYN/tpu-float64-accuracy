@@ -1,0 +1,22 @@
+torch 2.14.1+cpu | torch_tpu ? | float32 matmul precision: medium
+1. format
+   dtype on device: torch.float64 | round trip unchanged 0.18767 | equal to float32(v) + float32(v - float32(v)) 1.0
+   round trip of [0.1, pi, 1e300, 1e-300, 3.4028236e38, -0.0]: [0.09999999999999998, 3.1415926535897967, inf, 0.0, inf, 0.0]
+   x * x: [nan, nan, 0.0, 0.0]
+   x + x: [2e+20, nan, 1.325214035715149e-33, 1.999999999999999e-20]
+   exp(100.0): [inf] | torch.finfo(float64).max: 1.7976931348623157e+308
+2. matmul examples (exact / matmul / elementwise multiply + sum)
+   [medium ] [1, t] . [1, 128]          exact 1.0000000000002274     matmul 1.0                    multiply+sum 1.0000000000002274     model agrees
+   [medium ] 65,537 positive terms      exact 1.0000000149011612     matmul 1.0                    multiply+sum 1.0000000149011612     model agrees
+   [medium ] [1, t, -1] . [1, 128, 1]   exact 2.2737367544323206e-13 matmul 0.0                    multiply+sum 2.2737367544323206e-13 model agrees
+   [highest] [1, t] . [1, 128]          exact 1.0000000000002274     matmul 1.0                    multiply+sum 1.0000000000002274     model agrees
+   [highest] 65,537 positive terms      exact 1.0000000149011612     matmul 1.0                    multiply+sum 1.0000000149011612     model agrees
+   [highest] [1, t, -1] . [1, 128, 1]   exact 2.2737367544323206e-13 matmul 0.0                    multiply+sum 2.2737367544323206e-13 model agrees
+3. operand bits kept by matmul for 2^e (1 + 2^-j), e = -1 .. 8
+   [48, 49, 50, 51, 52, 53, 53, 53, 48, 49]
+4. the NumPy model against torch.matmul on the TPU device
+   standard normal 4x8x4, 300 cases: 4800/4800
+   standard normal 16x16x16, 10 cases: 2560/2560
+   dense significands, exponents -40..40, 4x8x4, 100 cases: 1600/1600
+   standard normal 1xKx1, K = 3 .. 1024, 60 cases: 60/60
+

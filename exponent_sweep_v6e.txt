@@ -1,0 +1,6 @@
+TPU:
+0.12.1 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+[48, 49, 50, 51, 52, 53, 53, 53, 48, 49]
+CPU:
+0.12.1 [CpuDevice(id=0)]
+[53, 53, 53, 53, 53, 53, 53, 53, 53, 53]

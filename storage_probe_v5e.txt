@@ -1,0 +1,27 @@
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+dtype on device: float64 {TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)}
+round trip host -> device -> host            exact  18.87% | max      8.0 ULP | median   2.0 | mean   2.65 | equals float32-pair model 100.00%
+   trailing zero bits of the returned significands (0..11): [6404, 6321, 15449, 32737, 66345, 36291, 18224, 9105, 4527, 2267, 1147, 1183]
+   trailing zero bits of the inputs                 (0..11): [99779, 50205, 24863, 12591, 6399, 3020, 1576, 788, 402, 177, 100, 100]
+x * 1.0                                      exact  18.87% | max      8.0 ULP | median   2.0 | mean   2.65
+x + 0.0                                      exact  18.87% | max      8.0 ULP | median   2.0 | mean   2.65
+x * w  (dense times dense)                   exact   4.29% | max    103.0 ULP | median   7.0 | mean   9.40
+x + w                                        exact  14.29% | max     26.0 ULP | median   3.0 | mean   4.54
+x - w                                        exact   8.76% | max 83886080.0 ULP | median  16.0 | mean 559.06
+x / w                                        exact   3.17% | max    314.0 ULP | median  10.0 | mean  18.25
+sqrt(x)                                      exact   6.50% | max    263.0 ULP | median   7.0 | mean  16.35
+specific values (hex):
+   0x1.0000000000001p+0       -> 0x1.0000000000001p+0       same | float32-pair model 0x1.0000000000001p+0       matches
+   0x1.0000008000001p+0       -> 0x1.0000008000000p+0       CHANGED | float32-pair model 0x1.0000008000000p+0       matches
+   0x1.0000010000001p+0       -> 0x1.0000010000000p+0       CHANGED | float32-pair model 0x1.0000010000000p+0       matches
+   0x1.0000020000001p+0       -> 0x1.0000020000001p+0       same | float32-pair model 0x1.0000020000001p+0       matches
+   0x1.fffffffffffffp+0       -> 0x1.fffffffffffffp+0       same | float32-pair model 0x1.fffffffffffffp+0       matches
+   0x1.5555555555555p-2       -> 0x1.5555555555550p-2       CHANGED | float32-pair model 0x1.5555555555550p-2       matches
+   0x1.921fb54442d18p+1       -> 0x1.921fb54442d20p+1       CHANGED | float32-pair model 0x1.921fb54442d20p+1       matches
+   0x1.999999999999ap-4       -> 0x1.9999999999998p-4       CHANGED | float32-pair model 0x1.9999999999998p-4       matches
+   0x1.7e43c8800759cp+996     -> inf                        CHANGED | float32-pair model nan                        differs
+   0x1.56e1fc2f8f359p-997     -> 0x0.0p+0                   CHANGED | float32-pair model 0x0.0p+0                   matches
+   0x0.0000400000000p-1022    -> 0x0.0p+0                   CHANGED | float32-pair model 0x0.0p+0                   matches
+   0x0.0000000000001p-1022    -> 0x0.0p+0                   CHANGED | float32-pair model 0x0.0p+0                   matches
+   0x1.fffffffffffffp+1023    -> inf                        CHANGED | float32-pair model nan                        differs
+sum of 1e5 dense values: device 0x1.24f7b8634e8a0p+17 | numpy pairwise 0x1.24f7b8634e8a0p+17 | exact (fsum) 0x1.24f7b8634e8a0p+17

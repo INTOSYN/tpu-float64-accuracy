@@ -1,0 +1,21 @@
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+1x(N+1)x1  N=2^10 exact 1.0000000002328306     matmul 1.0                    rel. error 2.33e-10 | elementwise 0.0e+00 | host NumPy 0.0e+00 | model agrees
+1x(N+1)x1  N=2^14 exact 1.0000000037252903     matmul 1.0                    rel. error 3.73e-09 | elementwise 0.0e+00 | host NumPy 0.0e+00 | model agrees
+1x(N+1)x1  N=2^16 exact 1.0000000149011612     matmul 1.0                    rel. error 1.49e-08 | elementwise 0.0e+00 | host NumPy 0.0e+00 | model agrees
+1x(N+1)x1  N=2^17 exact 1.0000000298023224     matmul 1.0                    rel. error 2.98e-08 | elementwise 0.0e+00 | host NumPy 0.0e+00 | model agrees
+1x(N+1)x1  N=2^18 exact 1.0000000596046448     matmul 1.0                    rel. error 5.96e-08 | elementwise 0.0e+00 | host NumPy 0.0e+00 | model agrees
+1x(N+1)x1  N=2^20 exact 1.000000238418579      matmul 1.0                    rel. error 2.38e-07 | elementwise 0.0e+00 | host NumPy 0.0e+00 | model agrees
+1x(N+1)x1  N=2^22 exact 1.0000009536743164     matmul 1.0                    rel. error 9.54e-07 | elementwise 0.0e+00 | host NumPy 0.0e+00
+1x(N+1)x1  N=2^24 exact 1.0000038146972656     matmul 1.0                    rel. error 3.81e-06 | elementwise 0.0e+00 | host NumPy 0.0e+00
+2x(N+1)x2  N=2^10 exact 1.0000000002328306     matmul 1.0                    rel. error 2.33e-10 | elementwise 0.0e+00 | host NumPy 0.0e+00 | model agrees
+2x(N+1)x2  N=2^14 exact 1.0000000037252903     matmul 1.0                    rel. error 3.73e-09 | elementwise 0.0e+00 | host NumPy 0.0e+00 | model agrees
+2x(N+1)x2  N=2^16 exact 1.0000000149011612     matmul 1.0                    rel. error 1.49e-08 | elementwise 0.0e+00 | host NumPy 0.0e+00 | model agrees
+2x(N+1)x2  N=2^17 exact 1.0000000298023224     matmul 1.0                    rel. error 2.98e-08 | elementwise 0.0e+00 | host NumPy 0.0e+00 | model agrees
+2x(N+1)x2  N=2^18 exact 1.0000000596046448     matmul 1.0                    rel. error 5.96e-08 | elementwise 0.0e+00 | host NumPy 0.0e+00 | model agrees
+2x(N+1)x2  N=2^20 exact 1.000000238418579      matmul 1.0                    rel. error 2.38e-07 | elementwise 0.0e+00 | host NumPy 0.0e+00 | model agrees
+2x(N+1)x2  N=2^22 exact 1.0000009536743164     matmul 1.0                    rel. error 9.54e-07 | elementwise 0.0e+00 | host NumPy 0.0e+00
+2x(N+1)x2  N=2^24 exact 1.0000038146972656     matmul 1.0                    rel. error 3.81e-06 | elementwise 0.0e+00 | host NumPy 0.0e+00
+mixed magnitudes without a single dominant term: x_k = 10^(-16 * (k mod 2)), y_k = 3, all positive
+   N=2^10 exact 1536.0000000000002       matmul 1536.0                   rel. error 1.48e-16 | elementwise 0.0e+00 | host NumPy 0.0e+00
+   N=2^16 exact 98304.00000000001        matmul 98304.0                  rel. error 1.48e-16 | elementwise 0.0e+00 | host NumPy 1.5e-16
+   N=2^20 exact 1572864.0000000002       matmul 1572864.0                rel. error 1.48e-16 | elementwise 0.0e+00 | host NumPy 1.5e-16

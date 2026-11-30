@@ -1,0 +1,83 @@
+jax 0.12.1 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+(a) small term x*y next to +-2^64 in one group of four (2xKx2); exact answer x*y
+   K=4 ratio 2^-64                        big at (0, 1), small at 2: got        np.float64(0.0) exact 1.0
+   K=4 ratio 2^-64                        big at (0, 2), small at 1: got        np.float64(0.0) exact 1.0
+   K=4 ratio 2^-64                        big at (2, 3), small at 0: got        np.float64(0.0) exact 1.0
+   K=4 ratio 2^-64                        big at (0, 3), small at 1: got        np.float64(0.0) exact 1.0
+   K=4 ratio 2^-57                        big at (0, 1), small at 2: got        np.float64(0.0) exact 128.0
+   K=4 ratio 2^-57                        big at (0, 2), small at 1: got        np.float64(0.0) exact 128.0
+   K=4 ratio 2^-57                        big at (2, 3), small at 0: got        np.float64(0.0) exact 128.0
+   K=4 ratio 2^-57                        big at (0, 3), small at 1: got        np.float64(0.0) exact 128.0
+   K=4 ratio 2^-50                        big at (0, 1), small at 2: got        np.float64(0.0) exact 16384.0
+   K=4 ratio 2^-50                        big at (0, 2), small at 1: got        np.float64(0.0) exact 16384.0
+   K=4 ratio 2^-50                        big at (2, 3), small at 0: got        np.float64(0.0) exact 16384.0
+   K=4 ratio 2^-50                        big at (0, 3), small at 1: got        np.float64(0.0) exact 16384.0
+   K=4 ratio 2^-56 (next digit position)  big at (0, 1), small at 2: got        np.float64(0.0) exact 256.0
+   K=4 ratio 2^-56 (next digit position)  big at (0, 2), small at 1: got        np.float64(0.0) exact 256.0
+   K=4 ratio 2^-56 (next digit position)  big at (2, 3), small at 0: got        np.float64(0.0) exact 256.0
+   K=4 ratio 2^-56 (next digit position)  big at (0, 3), small at 1: got        np.float64(0.0) exact 256.0
+   K=4 ratio 2^-48 (two positions up)     big at (0, 1), small at 2: got    np.float64(65536.0) exact 65536.0
+   K=4 ratio 2^-48 (two positions up)     big at (0, 2), small at 1: got    np.float64(65536.0) exact 65536.0
+   K=4 ratio 2^-48 (two positions up)     big at (2, 3), small at 0: got    np.float64(65536.0) exact 65536.0
+   K=4 ratio 2^-48 (two positions up)     big at (0, 3), small at 1: got    np.float64(65536.0) exact 65536.0
+   K=4 ratio 2^-24                        big at (0, 1), small at 2: got np.float64(1099511627776.0) exact 1099511627776.0
+   K=4 ratio 2^-24                        big at (0, 2), small at 1: got np.float64(1099511627776.0) exact 1099511627776.0
+   K=4 ratio 2^-24                        big at (2, 3), small at 0: got np.float64(1099511627776.0) exact 1099511627776.0
+   K=4 ratio 2^-24                        big at (0, 3), small at 1: got np.float64(1099511627776.0) exact 1099511627776.0
+   K=4 ratio 2^-8                         big at (0, 1), small at 2: got np.float64(7.205759403792794e+16) exact 7.205759403792794e+16
+   K=4 ratio 2^-8                         big at (0, 2), small at 1: got np.float64(7.205759403792794e+16) exact 7.205759403792794e+16
+   K=4 ratio 2^-8                         big at (2, 3), small at 0: got np.float64(7.205759403792794e+16) exact 7.205759403792794e+16
+   K=4 ratio 2^-8                         big at (0, 3), small at 1: got np.float64(7.205759403792794e+16) exact 7.205759403792794e+16
+   K=8 ratio 2^-64                        big at (0, 1), small at 2: got        np.float64(0.0) exact 1.0
+   K=8 ratio 2^-64                        big at (0, 2), small at 1: got        np.float64(0.0) exact 1.0
+   K=8 ratio 2^-64                        big at (2, 3), small at 0: got        np.float64(0.0) exact 1.0
+   K=8 ratio 2^-64                        big at (0, 3), small at 1: got        np.float64(0.0) exact 1.0
+   K=8 ratio 2^-64                        big at (0, 1), small at 5: got        np.float64(1.0) exact 1.0
+   K=8 ratio 2^-64                        big at (0, 5), small at 1: got        np.float64(0.0) exact 1.0
+   K=8 ratio 2^-57                        big at (0, 1), small at 2: got        np.float64(0.0) exact 128.0
+   K=8 ratio 2^-57                        big at (0, 2), small at 1: got        np.float64(0.0) exact 128.0
+   K=8 ratio 2^-57                        big at (2, 3), small at 0: got        np.float64(0.0) exact 128.0
+   K=8 ratio 2^-57                        big at (0, 3), small at 1: got        np.float64(0.0) exact 128.0
+   K=8 ratio 2^-57                        big at (0, 1), small at 5: got      np.float64(128.0) exact 128.0
+   K=8 ratio 2^-57                        big at (0, 5), small at 1: got        np.float64(0.0) exact 128.0
+   K=8 ratio 2^-50                        big at (0, 1), small at 2: got        np.float64(0.0) exact 16384.0
+   K=8 ratio 2^-50                        big at (0, 2), small at 1: got        np.float64(0.0) exact 16384.0
+   K=8 ratio 2^-50                        big at (2, 3), small at 0: got        np.float64(0.0) exact 16384.0
+   K=8 ratio 2^-50                        big at (0, 3), small at 1: got        np.float64(0.0) exact 16384.0
+   K=8 ratio 2^-50                        big at (0, 1), small at 5: got    np.float64(16384.0) exact 16384.0
+   K=8 ratio 2^-50                        big at (0, 5), small at 1: got        np.float64(0.0) exact 16384.0
+   K=8 ratio 2^-56 (next digit position)  big at (0, 1), small at 2: got        np.float64(0.0) exact 256.0
+   K=8 ratio 2^-56 (next digit position)  big at (0, 2), small at 1: got        np.float64(0.0) exact 256.0
+   K=8 ratio 2^-56 (next digit position)  big at (2, 3), small at 0: got        np.float64(0.0) exact 256.0
+   K=8 ratio 2^-56 (next digit position)  big at (0, 3), small at 1: got        np.float64(0.0) exact 256.0
+   K=8 ratio 2^-56 (next digit position)  big at (0, 1), small at 5: got      np.float64(256.0) exact 256.0
+   K=8 ratio 2^-56 (next digit position)  big at (0, 5), small at 1: got        np.float64(0.0) exact 256.0
+   K=8 ratio 2^-48 (two positions up)     big at (0, 1), small at 2: got    np.float64(65536.0) exact 65536.0
+   K=8 ratio 2^-48 (two positions up)     big at (0, 2), small at 1: got    np.float64(65536.0) exact 65536.0
+   K=8 ratio 2^-48 (two positions up)     big at (2, 3), small at 0: got    np.float64(65536.0) exact 65536.0
+   K=8 ratio 2^-48 (two positions up)     big at (0, 3), small at 1: got    np.float64(65536.0) exact 65536.0
+   K=8 ratio 2^-48 (two positions up)     big at (0, 1), small at 5: got    np.float64(65536.0) exact 65536.0
+   K=8 ratio 2^-48 (two positions up)     big at (0, 5), small at 1: got    np.float64(65536.0) exact 65536.0
+   K=8 ratio 2^-24                        big at (0, 1), small at 2: got np.float64(1099511627776.0) exact 1099511627776.0
+   K=8 ratio 2^-24                        big at (0, 2), small at 1: got np.float64(1099511627776.0) exact 1099511627776.0
+   K=8 ratio 2^-24                        big at (2, 3), small at 0: got np.float64(1099511627776.0) exact 1099511627776.0
+   K=8 ratio 2^-24                        big at (0, 3), small at 1: got np.float64(1099511627776.0) exact 1099511627776.0
+   K=8 ratio 2^-24                        big at (0, 1), small at 5: got np.float64(1099511627776.0) exact 1099511627776.0
+   K=8 ratio 2^-24                        big at (0, 5), small at 1: got np.float64(1099511627776.0) exact 1099511627776.0
+   K=8 ratio 2^-8                         big at (0, 1), small at 2: got np.float64(7.205759403792794e+16) exact 7.205759403792794e+16
+   K=8 ratio 2^-8                         big at (0, 2), small at 1: got np.float64(7.205759403792794e+16) exact 7.205759403792794e+16
+   K=8 ratio 2^-8                         big at (2, 3), small at 0: got np.float64(7.205759403792794e+16) exact 7.205759403792794e+16
+   K=8 ratio 2^-8                         big at (0, 3), small at 1: got np.float64(7.205759403792794e+16) exact 7.205759403792794e+16
+   K=8 ratio 2^-8                         big at (0, 1), small at 5: got np.float64(7.205759403792794e+16) exact 7.205759403792794e+16
+   K=8 ratio 2^-8                         big at (0, 5), small at 1: got np.float64(7.205759403792794e+16) exact 7.205759403792794e+16
+(b) 2x8x2: 336 placements, survive fraction 0.2857
+(b) 2x12x2: 1320 placements, survive fraction 0.3152
+(b) 2x16x2: 2500 placements, survive fraction 0.3492
+(b) 2x32x2: 2500 placements, survive fraction 0.3544
+(b) 2x64x2: 2500 placements, survive fraction 0.3384
+(b) 2x128x2: 2500 placements, survive fraction 0.3296
+(b) 2x256x2: 2500 placements, survive fraction 0.3436
+(b) 2x512x2: 2500 placements, survive fraction 0.3420
+(c) 1x384x1: 2500 placements
+(c) 1x512x1: 2500 placements
+(c) 1x1024x1: 2500 placements

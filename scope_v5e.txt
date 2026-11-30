@@ -1,0 +1,44 @@
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+1. inner products, N = 1024, exact 1.0000000002328306
+   jnp.matmul(row, column)                                        1.0                            WRONG by 2.33e-10
+   jnp.dot(x, y)                                                  1.0                            WRONG by 2.33e-10
+   jnp.vdot(x, y)                                                 1.0                            WRONG by 2.33e-10
+   jnp.inner(x, y)                                                1.0                            WRONG by 2.33e-10
+   jnp.einsum('i,i->', x, y)                                      1.0                            WRONG by 2.33e-10
+   jnp.tensordot(x, y, axes=1)                                    1.0                            WRONG by 2.33e-10
+   A @ y, A of shape (4, N+1)                                     1.0                            WRONG by 2.33e-10
+   x @ B, B of shape (N+1, 4)                                     1.0                            WRONG by 2.33e-10
+   A @ B, 4 x (N+1) x 4                                           1.0                            WRONG by 2.33e-10
+   jnp.matmul, batch of 3, 2 x (N+1) x 2                          1.0                            WRONG by 2.33e-10
+   jnp.einsum('bij,bjk->bik')                                     1.0                            WRONG by 2.33e-10
+   jnp.linalg.multi_dot([A, B, I])                                1.0                            WRONG by 2.33e-10
+   jax.vmap(jnp.dot) over 4 rows                                  1.0                            WRONG by 2.33e-10
+2. convolution and correlation
+   jnp.convolve(x, y[::-1], mode='valid')                         1.0                            WRONG by 2.33e-10
+   jnp.correlate(x, y, mode='valid')                              1.0                            WRONG by 2.33e-10
+   lax.conv_general_dilated, 1-D, one output                      1.0                            WRONG by 2.33e-10
+   lax.conv_general_dilated, 2-D, 33 x 31 window                  1.0                            WRONG by 2.32e-10
+   lax.conv_general_dilated, N+1 input channels, 1 x 1            1.0                            WRONG by 2.33e-10
+3. complex128
+   matmul, real parts only                                        (1+0j)                         WRONG by 2.33e-10
+   matmul, the small terms imaginary                              (0.9999999997671694+0j)        WRONG by 3.29e-10
+   jnp.vdot, the small terms imaginary                            (0.9999999997671694+0j)        WRONG by 3.29e-10
+4. linear solves whose exact solution has x[0] = 0 (the first row of the matrix is [1, 1, 2^-49 x N])
+   jax.scipy.linalg.solve_triangular(U, b, lower=False), x[0]     2.864908310584724e-11          WRONG by 2.86e-11
+   jax.scipy.linalg.solve_triangular(L, b, lower=True), x[-1]     0.0                            exact
+   jnp.linalg.solve(U, b), x[0]                                   2.864908310584724e-11          WRONG by 2.86e-11
+   jax.scipy.linalg.solve(U, b), x[0]                             2.864908310584724e-11          WRONG by 2.86e-11
+   residual U @ x - b of the exact solution, first entry          -2.3283064365386963e-10        WRONG by 2.33e-10
+5. the same sum without dot_general (controls)
+   jnp.sum(x * y)                                                 1.0000000002328306             exact
+   jnp.cumsum(x * y)[-1]                                          1.0000000002328306             exact
+   jnp.sum(A[:, :, None] * B[None, :, :], axis=1)                 1.0000000002328306             exact
+6. int64 matmul (exact integer results)
+   [2^31 + 1, 3] . [2^31 + 1, 5]                                  JaxRuntimeError: UNIMPLEMENTED: While rewriting computation to not contain X{64|128} element types, XLA encountered a
+   1000 terms below 2^20 in magnitude                             JaxRuntimeError: UNIMPLEMENTED: While rewriting computation to not contain X{64|128} element types, XLA encountered a
+   [2^40, 1, 1] . [2^20, 1, 1]                                    JaxRuntimeError: UNIMPLEMENTED: While rewriting computation to not contain X{64|128} element types, XLA encountered a
+7. the compiled programs
+   matmul                   145278 characters | convolution ops 0 | X64SplitLow 2 | X64Combine 1 | while loops 5
+   conv_general_dilated     146931 characters | convolution ops 0 | X64SplitLow 2 | X64Combine 1 | while loops 5
+   solve_triangular        3539381 characters | convolution ops 0 | X64SplitLow 2 | X64Combine 1 | while loops 93
+   sum of products           18661 characters | convolution ops 0 | X64SplitLow 2 | X64Combine 1 | while loops 0

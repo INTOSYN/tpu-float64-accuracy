@@ -1,0 +1,26 @@
+torch 2.14.1+cpu | device tpu
+1. inner products, N = 1024, exact 1.0000000002328306
+   torch.matmul(row, column)                                      1.0                            WRONG by 2.33e-10
+   torch.dot(x, y)                                                1.0                            WRONG by 2.33e-10
+   torch.inner(x, y)                                              1.0                            WRONG by 2.33e-10
+   torch.einsum('i,i->', x, y)                                    1.0                            WRONG by 2.33e-10
+   torch.mv(A, y), A of shape (4, N+1)                            1.0                            WRONG by 2.33e-10
+   torch.mm(A, B), 4 x (N+1) x 4                                  1.0                            WRONG by 2.33e-10
+   torch.bmm, batch of 3, 2 x (N+1) x 2                           1.0                            WRONG by 2.33e-10
+   torch.nn.functional.linear(x, y)                               1.0                            WRONG by 2.33e-10
+2. convolution
+   torch.nn.functional.conv1d, one output                         1.0                            WRONG by 2.33e-10
+   torch.nn.functional.conv2d, 33 x 31 window                     1.0                            WRONG by 2.32e-10
+3. complex128
+   matmul, real parts only                                        (1+0j)                         WRONG by 2.33e-10
+   matmul, the small terms imaginary                              (0.9999999997671694+0j)        WRONG by 3.29e-10
+4. linear solves whose exact solution has x[0] = 0 (the first row of the matrix is [1, 1, 2^-49 x N])
+   torch.linalg.solve_triangular(U, b, upper=True), x[0]          2.864908310584724e-11          WRONG by 2.86e-11
+   torch.linalg.solve(U, b), x[0]                                 2.864908310584724e-11          WRONG by 2.86e-11
+5. the same sum without matmul (controls)
+   (x * y).sum()                                                  1.0000000002328306             exact
+   torch.cumsum(x * y, 0)[-1]                                     1.0000000002328306             exact
+6. int64 matmul (exact integer results)
+   [2^31 + 1, 3] . [2^31 + 1, 5]                                  NotImplementedError: mm(): not implemented for int64
+   [2^40, 1, 1] . [2^20, 1, 1]                                    NotImplementedError: mm(): not implemented for int64
+

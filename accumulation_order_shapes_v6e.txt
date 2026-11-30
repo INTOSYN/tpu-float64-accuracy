@@ -1,0 +1,9 @@
+jax 0.12.1 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+4x8x4: all outputs of a case behave alike: True; binary tree agrees  95.24%; sequential ascending agrees  66.67%; survive fraction 0.286
+2x8x2: all outputs of a case behave alike: True; binary tree agrees  95.24%; sequential ascending agrees  66.67%; survive fraction 0.286
+1x8x4: all outputs of a case behave alike: True; binary tree agrees  42.86%; sequential ascending agrees  52.38%; survive fraction 0.333
+4x8x1: all outputs of a case behave alike: True; binary tree agrees  42.86%; sequential ascending agrees  52.38%; survive fraction 0.333
+2x16x2: all outputs of a case behave alike: True; binary tree agrees  98.20%; sequential ascending agrees  65.20%; survive fraction 0.326
+8x8x8: all outputs of a case behave alike: True; binary tree agrees  95.24%; sequential ascending agrees  66.67%; survive fraction 0.286
+16x8x16: all outputs of a case behave alike: True; binary tree agrees  95.24%; sequential ascending agrees  66.67%; survive fraction 0.286
+3x8x5: all outputs of a case behave alike: True; binary tree agrees  95.24%; sequential ascending agrees  66.67%; survive fraction 0.286

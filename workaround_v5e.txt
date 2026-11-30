@@ -1,0 +1,51 @@
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+1. the examples (device results)
+   [1, 2^-49] . [1, 128]: exact 1.0000000000002274
+      matmul                   1.0                      relative error 2.3e-13
+      a @ b                    1.0                      relative error 2.3e-13
+      jnp.dot                  1.0                      relative error 2.3e-13
+      einsum                   1.0                      relative error 2.3e-13
+      tensordot                1.0                      relative error 2.3e-13
+      row-wise multiply+sum    1.0000000000002274       relative error 0.0e+00
+   [1, 2^-49 x 2^16] . [1, 128 x 2^16]: exact 1.0000000149011612
+      matmul                   1.0                      relative error 1.5e-08
+      a @ b                    1.0                      relative error 1.5e-08
+      jnp.dot                  1.0                      relative error 1.5e-08
+      einsum                   1.0                      relative error 1.5e-08
+      tensordot                1.0                      relative error 1.5e-08
+      row-wise multiply+sum    1.0000000149011612       relative error 0.0e+00
+   [1, 2^-49 x 2^20] . [1, 128 x 2^20]: exact 1.000000238418579
+      matmul                   1.0                      relative error 2.4e-07
+      a @ b                    1.0                      relative error 2.4e-07
+      jnp.dot                  1.0                      relative error 2.4e-07
+      einsum                   1.0                      relative error 2.4e-07
+      tensordot                1.0                      relative error 2.4e-07
+      row-wise multiply+sum    1.000000238418579        relative error 0.0e+00
+   [1, 2^-49 x 2^24] . [1, 128 x 2^24]: exact 1.0000038146972656
+      matmul                   1.0                      relative error 3.8e-06
+      a @ b                    1.0                      relative error 3.8e-06
+      jnp.dot                  1.0                      relative error 3.8e-06
+      einsum                   1.0                      relative error 3.8e-06
+      tensordot                1.0                      relative error 3.8e-06
+      row-wise multiply+sum    1.0000038146972656       relative error 0.0e+00
+   [1, 3e-16 x 100000] . [1, 200 x 100000]: exact 1.000000006
+      matmul                   1.0000000077854319       relative error 1.8e-09
+      a @ b                    1.0000000077854319       relative error 1.8e-09
+      jnp.dot                  1.0000000077854319       relative error 1.8e-09
+      einsum                   1.0000000077854319       relative error 1.8e-09
+      tensordot                1.0000000077854319       relative error 1.8e-09
+      row-wise multiply+sum    1.0000000060000005       relative error 4.4e-16
+   [1, 2^-49, -1] . [1, 128, 1]: exact 2.2737367544323206e-13
+      matmul                   0.0                      relative error 1.0e+00
+      a @ b                    0.0                      relative error 1.0e+00
+      jnp.dot                  0.0                      relative error 1.0e+00
+      einsum                   0.0                      relative error 1.0e+00
+      tensordot                0.0                      relative error 1.0e+00
+      row-wise multiply+sum    2.2737367544323206e-13   relative error 0.0e+00
+2. error in units of 2^-53 * sum|a||b| (maximum / median) and time per call
+   32x64x32, exponent spread +-0: matmul      12.3 /  2.3 | row-wise multiply+sum      23.4 /  3.5 | host NumPy       2.6 /  0.2
+   32x64x32, exponent spread +-30: matmul    3076.6 /  6.1 | row-wise multiply+sum     106.5 / 12.3 | host NumPy       8.7 /  1.1
+   n=  128: float64 matmul      0.21 ms | float32 matmul (HIGHEST)     0.12 ms | host NumPy float64     0.18 ms | row-wise multiply+sum       0.49 ms
+   n=  256: float64 matmul      0.45 ms | float32 matmul (HIGHEST)     0.12 ms | host NumPy float64    10.30 ms | row-wise multiply+sum       1.27 ms
+   n=  512: float64 matmul      1.52 ms | float32 matmul (HIGHEST)     0.17 ms | host NumPy float64    15.18 ms | row-wise multiply+sum       4.83 ms
+   n= 1024: float64 matmul      6.06 ms | float32 matmul (HIGHEST)     0.29 ms | host NumPy float64    11.09 ms

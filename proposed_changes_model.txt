@@ -1,0 +1,21 @@
+1. operand bits kept for x = 2^e (1 + 2^-j), e = -9 .. 8
+   as compiled today                            [48, 49, 50, 51, 52, 53, 53, 53, 48, 49, 50, 51, 52, 53, 53, 53, 48, 49]
+   direct cross terms                           [48, 49, 50, 51, 52, 53, 53, 53, 48, 49, 50, 51, 52, 53, 53, 53, 48, 49]
+   direct cross terms + IEEE anchor             [53, 49, 50, 51, 52, 53, 53, 53, 53, 49, 50, 51, 52, 53, 53, 53, 53, 49]
+   IEEE anchor with the pairing kept (breaks)   [53, 49, 50, 51, 52, 53, 53, 53, 48, 49, 50, 51, 52, 53, 53, 53, 53, 49]
+2. the examples (the last column of each row is what the device returns today, see growth_v5e.txt and demos_*.txt)
+   [1, 2^-49] . [1, 128]                        exact 1.0000000000002274     | as compiled today: 1.0 (rel. error 2.3e-13) | direct cross terms: 1.0000000000002274 (rel. error 0.0e+00) | direct cross terms + IEEE anchor: 1.0000000000002274 (rel. error 0.0e+00)
+   [1, 2^-49 x 2^10] . [1, 128 x 2^10], 1 x K x 1 exact 1.0000000002328306     | as compiled today: 1.0 (rel. error 2.3e-10) | direct cross terms: 1.0000000002328306 (rel. error 0.0e+00) | direct cross terms + IEEE anchor: 1.0000000002328306 (rel. error 0.0e+00)
+   [1, 2^-49 x 2^16] . [1, 128 x 2^16], 1 x K x 1 exact 1.0000000149011612     | as compiled today: 1.0 (rel. error 1.5e-08) | direct cross terms: 1.0000000149011612 (rel. error 0.0e+00) | direct cross terms + IEEE anchor: 1.0000000149011612 (rel. error 0.0e+00)
+   [1, 2^-49 x 2^20] . [1, 128 x 2^20], 1 x K x 1 exact 1.000000238418579      | as compiled today: 1.0 (rel. error 2.4e-07) | direct cross terms: 1.000000238418579 (rel. error 0.0e+00) | direct cross terms + IEEE anchor: 1.000000238418579 (rel. error 0.0e+00)
+   [1, 2^-49 x 2^20] . [1, 128 x 2^20], 2 x K x 2 exact 1.000000238418579      | as compiled today: 1.0 (rel. error 2.4e-07) | direct cross terms: 1.000000238418579 (rel. error 0.0e+00) | direct cross terms + IEEE anchor: 1.000000238418579 (rel. error 0.0e+00)
+   [1, 2^-49 x 2^24] . [1, 128 x 2^24], 1 x K x 1 exact 1.0000038146972656     | as compiled today: 1.0 (rel. error 3.8e-06) | direct cross terms: 1.0000038146972656 (rel. error 0.0e+00) | direct cross terms + IEEE anchor: 1.0000038146972656 (rel. error 0.0e+00)
+   [1, 2^-49 x 2^24] . [1, 128 x 2^24], 2 x K x 2 exact 1.0000038146972656     | as compiled today: 1.0 (rel. error 3.8e-06) | direct cross terms: 1.0000038146972656 (rel. error 0.0e+00) | direct cross terms + IEEE anchor: 1.0000038146972656 (rel. error 0.0e+00)
+   [1, 3e-16 x 100000] . [1, 200 x 100000]      exact 1.000000006            | as compiled today: 1.0000000077854319 (rel. error 1.8e-09) | direct cross terms: 1.0000000059702168 (rel. error 3.0e-11) | direct cross terms + IEEE anchor: 1.0000000059702168 (rel. error 3.0e-11)
+   [1, 2^-49, -1] . [1, 128, 1]                 exact 2.2737367544323206e-13 | as compiled today: 0.0 (rel. error 1.0e+00) | direct cross terms: 2.2737367544323206e-13 (rel. error 0.0e+00) | direct cross terms + IEEE anchor: 2.2737367544323206e-13 (rel. error 0.0e+00)
+3. error against the exact dot product in units of 2^-53 * sum|a_k||b_k| (maximum / median), 24x48x24, same data as the device run
+   entries ~ N(0,1)         as compiled today:      17.1 /  2.9 | direct cross terms:      17.1 /  2.3 | direct cross terms + IEEE anchor:      11.3 /  2.0
+   N(0,1) * 2^U(-10,10)     as compiled today:     169.7 /  6.2 | direct cross terms:     169.7 /  6.2 | direct cross terms + IEEE anchor:     169.7 /  5.2
+   N(0,1) * 2^U(-20,20)     as compiled today:     814.4 /  8.3 | direct cross terms:     104.2 /  6.9 | direct cross terms + IEEE anchor:     104.2 /  5.9
+   N(0,1) * 2^U(-30,30)     as compiled today:    5282.7 /  7.0 | direct cross terms:      94.0 /  6.8 | direct cross terms + IEEE anchor:      65.5 /  6.1
+   N(0,1) * 2^U(-40,40)     as compiled today:    3611.7 /  9.7 | direct cross terms:      78.6 /  7.0 | direct cross terms + IEEE anchor:      74.9 /  6.1

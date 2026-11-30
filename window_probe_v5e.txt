@@ -1,0 +1,19 @@
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+A. bits kept for x = 2^e * (1 + 2^-j), other entries zero, B = ones
+   e   :  -9  -8  -7  -6  -5  -4  -3  -2  -1   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17
+   bits:  48  49  50  51  52  53  53  53  48  49  50  51  52  53  53  53  48  49  50  51  52  53  53  53  48  49  50
+B. same, but the scale sits in B instead (A[0,0] = 1 + 2^-j, B = 2^e everywhere)
+   e   :   0   1   2   3   4   5   6   7   8
+   bits:  49  49  49  49  49  49  49  49  49
+C. is the window anchored per output element, per row/column, or per whole tensor?  x = 0x1.0000000001000p-49
+   x alone in A                                               got 0x1.0000000001000p-49    exact 0x1.0000000001000p-49    EXACT
+   x in row 0, a 1.0 in another row and column of A (unrelated) got 0x1.0000000001000p-49    exact 0x1.0000000001000p-49    EXACT
+   x in row 0, a 1.0 in another row, same column of A         got 0x1.0000000001000p-49    exact 0x1.0000000001000p-49    EXACT
+   x in row 0, a 1.0 in the same row times a zero in B        got 0x1.0000000001000p-49    exact 0x1.0000000001000p-49    EXACT
+   x alone in A, one entry 2^40 in B in an unrelated place    got 0x1.0000000001000p-49    exact 0x1.0000000001000p-49    EXACT
+   x + 1.0 in the same row (true sum 1 + x)                   got 0x1.0000000000010p+0     exact 0x1.0000000000008p+0     DIFFERS
+   x in row 0, 2^60 in an unrelated row and column            got 0x1.0000000001000p-49    exact 0x1.0000000001000p-49    EXACT
+D. random dense 64x64, entries scaled by 2^e: max and median error in units of the exact result's ULP
+   scale 2^0: TPU max   2638.0 median   11.0 ULP | NumPy on host max  80.0 median  1.0 ULP
+   scale 2^3: TPU max    822.0 median    9.0 ULP | NumPy on host max  27.0 median  1.0 ULP
+   scale 2^7: TPU max    412.0 median   15.0 ULP | NumPy on host max  19.0 median  1.0 ULP

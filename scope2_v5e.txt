@@ -1,0 +1,33 @@
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+1. complex128, two terms; s = 2^-42 = 2.2737367544323206e-13
+   matmul        [1, 2^-49] . [1, 128]          (1+0j)                                       WRONG, exact is (1.0000000000002274+0j)
+   sum(a * b)    [1, 2^-49] . [1, 128]          (1.0000000000002274+0j)                      exact
+   matmul        [1, 2^-49 j] . [1, 128]        (0.9999999999997726+0j)                      WRONG, exact is (1+2.2737367544323206e-13j)
+   sum(a * b)    [1, 2^-49 j] . [1, 128]        (1+2.2737367544323206e-13j)                  exact
+   matmul        [1, 2^-49] . [1, 128 j]        (1+0j)                                       WRONG, exact is (1+2.2737367544323206e-13j)
+   sum(a * b)    [1, 2^-49] . [1, 128 j]        (1+2.2737367544323206e-13j)                  exact
+   matmul        [1, 2^-49 j] . [1, 128 j]      (0.9999999999997726+0j)                      exact
+   sum(a * b)    [1, 2^-49 j] . [1, 128 j]      (0.9999999999997726+0j)                      exact
+   matmul        [1j, 2^-49] . [1j, 128]        (-0.9999999999997726+0j)                     exact
+   sum(a * b)    [1j, 2^-49] . [1j, 128]        (-0.9999999999997726+0j)                     exact
+   matmul        [1 + 1j, 2^-49] . [1 - 1j, 128] (2+0j)                                       WRONG, exact is (2.0000000000002274+0j)
+   sum(a * b)    [1 + 1j, 2^-49] . [1 - 1j, 128] (2.0000000000002274+0j)                      exact
+2. triangular solves: row 0 of U is [1, 1, 2^-49 x m], the exact solution is [0, 1, 128 x m]; x[0] in units of 2^-42
+   m =     1 (n =     3) | solve_triangular upper x[0] 1 | solve_triangular lower x[-1] 1 | linalg.solve x[0] 1
+   m =    64 (n =    66) | solve_triangular upper x[0] 64 | solve_triangular lower x[-1] 64 | linalg.solve x[0] 64
+   m =   126 (n =   128) | solve_triangular upper x[0] 126 | solve_triangular lower x[-1] 126 | linalg.solve x[0] 126
+   m =   127 (n =   129) | solve_triangular upper x[0] 126 | solve_triangular lower x[-1] 127 | linalg.solve x[0] 126
+   m =   128 (n =   130) | solve_triangular upper x[0] 126 | solve_triangular lower x[-1] 0 | linalg.solve x[0] 126
+   m =   254 (n =   256) | solve_triangular upper x[0] 126 | solve_triangular lower x[-1] 126 | linalg.solve x[0] 126
+   m =  1024 (n =  1026) | solve_triangular upper x[0] 126 | solve_triangular lower x[-1] 0 | linalg.solve x[0] 126
+   m =  1150 (n =  1152) | solve_triangular upper x[0] 126 | solve_triangular lower x[-1] 126 | linalg.solve x[0] 126
+   jnp.linalg.inv of the m = 126 matrix: largest difference from the exact inverse 0
+3. operations in the compiled programs (text of jit(f).lower(...).compile().as_text())
+   matmul 1 x 1025 x 1            145280 characters | {'reduce': 9, 'custom-call': 11} | custom calls {'X64SplitLow': 2, 'AllocateBuffer': 6, 'X64SplitHigh': 2, 'X64Combine': 1}
+   matmul 4 x 1025, vector        128437 characters | {'reduce': 8, 'custom-call': 11} | custom calls {'X64SplitLow': 2, 'AllocateBuffer': 6, 'X64SplitHigh': 2, 'X64Combine': 1}
+   matmul 4 x 8 x 4               125597 characters | {'convolution': 3, 'reduce': 2, 'custom-call': 11} | custom calls {'X64SplitLow': 2, 'AllocateBuffer': 6, 'X64SplitHigh': 2, 'X64Combine': 1}
+   matmul 4 x 1025 x 4            127126 characters | {'convolution': 3, 'reduce': 2, 'custom-call': 11} | custom calls {'X64SplitLow': 2, 'AllocateBuffer': 6, 'X64SplitHigh': 2, 'X64Combine': 1}
+   conv_general_dilated 1-D       146932 characters | {'reduce': 3, 'custom-call': 9} | custom calls {'X64SplitLow': 2, 'X64SplitHigh': 2, 'AllocateBuffer': 4, 'X64Combine': 1}
+   complex128 matmul 4 x 8 x 4    421345 characters | {'convolution': 9, 'reduce': 6, 'custom-call': 15} | custom calls {'X128SplitLow': 2, 'X64SplitLow': 4, 'X64SplitHigh': 4, 'X128SplitHigh': 2, 'X64Combine': 2, 'X128Combine': 1}
+   solve_triangular n = 128       407507 characters | {'reduce': 6, 'custom-call': 11} | custom calls {'AllocateBuffer': 6, 'X64SplitLow': 2, 'X64SplitHigh': 2, 'X64Combine': 1}
+   sum(x * y)                      18663 characters | {'custom-call': 5} | custom calls {'X64SplitHigh': 2, 'X64SplitLow': 2, 'X64Combine': 1}

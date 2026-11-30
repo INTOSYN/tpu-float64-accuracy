@@ -1,0 +1,26 @@
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+1. single product 2^e (1 + 2^-j), B = ones                         outputs   7216 | model[device] agrees 100.00%
+2. dense significands in [1, 2), 4x8x4                             outputs   1920 | model[device] agrees 100.00%
+3. dense significands, exponents -12..12, 4x8x4                    outputs   1920 | model[device] agrees 100.00%
+4. dense significands, exponents -40..40, 4x8x4                    outputs   1920 | model[device] agrees 100.00%
+5. integers below 2^20, 4x8x4                                      outputs    960 | model[device] agrees 100.00%
+6. integers below 2^53, 4x8x4                                      outputs    960 | model[device] agrees 100.00%
+7. standard normal, 4x8x4                                          outputs   1920 | model[device] agrees 100.00%
+8. standard normal, 3x64x3                                         outputs    360 | model[device] agrees 100.00%
+8b. standard normal, 2x100x2 and 2x1000x2 (K not a power of two)   outputs    160 | model[device] agrees 100.00%
+8c. dense significands, exponents -40..40, 2x333x2                 outputs    120 | model[device] agrees 100.00%
+8d. standard normal, 16x16x16                                      outputs   5120 | model[device] agrees 100.00%
+9. small term next to a large one (with and without cancellation)  outputs     24 | model[device] agrees 100.00%
+10. positive dense significands, 2x64x2                            outputs     24 | model[device] agrees 100.00%
+10. positive dense significands, 2x256x2                           outputs     24 | model[device] agrees 100.00%
+10. positive dense significands, 2x1024x2                          outputs     24 | model[device] agrees 100.00%
+10. positive dense significands, 2x4096x2                          outputs     24 | model[device] agrees 100.00%
+11. constant matrices 127, 255, 32639; 2x256x2                     outputs     12 | model[device] agrees 100.00%
+11. constant matrices 127, 255, 32639; 2x1024x2                    outputs     12 | model[device] agrees 100.00%
+11. constant matrices 127, 255, 32639; 2x4096x2                    outputs     12 | model[device] agrees 100.00%
+12. standard normal, 4x8x4 (1,000 cases)                           outputs  16000 | model[device] agrees 100.00%
+13. standard normal, 2xKx2 for K = 12, 16, 24, 32, 64, 100, 128, 200, 256 outputs   1440 | model[device] agrees 100.00%
+14. standard normal, 1xKx1 for K = 3 .. 1024                       outputs    480 | model[device] agrees 100.00%
+15. standard normal, 32x32x32 and 64x64x64                         outputs   7168 | model[device] agrees 100.00%
+16. wide dynamic range (exponents -60..60), 8x16x8                 outputs   3840 | model[device] agrees 100.00%
+17. matrix . vector with K = 8 (4x8x1 and 1x8x4)                   outputs   1200 | model[device] agrees 100.00%

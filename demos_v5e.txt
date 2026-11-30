@@ -1,0 +1,60 @@
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+A. [1, 2^-49] . [1, 128]            (two positive terms; exact 1 + 2^-42)
+   exact 1.0000000000002274
+   device matmul        np.float64(1.0)  relative error 2.27e-13  (model agrees)
+   device multiply+sum  np.float64(1.0000000000002274)  relative error 0.00e+00
+   host NumPy float64   np.float64(1.0000000000002274)  relative error 0.00e+00
+B. [1, 2^-49 x 64] . [1, 128 x 64]   (all positive; exact 1 + 64 * 2^-42)
+   exact 1.000000000014552
+   device matmul        np.float64(1.0)  relative error 1.46e-11  (model agrees)
+   device multiply+sum  np.float64(1.000000000014552)  relative error 0.00e+00
+   host NumPy float64   np.float64(1.000000000014552)  relative error 0.00e+00
+B. [1, 2^-49 x 1024] . [1, 128 x 1024]   (all positive; exact 1 + 1024 * 2^-42)
+   exact 1.0000000002328306
+   device matmul        np.float64(1.0)  relative error 2.33e-10  (model agrees)
+   device multiply+sum  np.float64(1.0000000002328306)  relative error 0.00e+00
+   host NumPy float64   np.float64(1.0000000002328306)  relative error 0.00e+00
+B. [1, 2^-49 x 16384] . [1, 128 x 16384]   (all positive; exact 1 + 16384 * 2^-42)
+   exact 1.0000000037252903
+   device matmul        np.float64(1.0)  relative error 3.73e-09  (model agrees)
+   device multiply+sum  np.float64(1.0000000037252903)  relative error 0.00e+00
+   host NumPy float64   np.float64(1.0000000037252903)  relative error 0.00e+00
+B. [1, 2^-49 x 65536] . [1, 128 x 65536]   (all positive; exact 1 + 65536 * 2^-42)
+   exact 1.0000000149011612
+   device matmul        np.float64(1.0)  relative error 1.49e-08  (model agrees)
+   device multiply+sum  np.float64(1.0000000149011612)  relative error 0.00e+00
+   host NumPy float64   np.float64(1.0000000149011612)  relative error 0.00e+00
+C. [1, 3e-16 x 1000] . [1, 200 x 1000]   (all positive)
+   exact 1.00000000006
+   device matmul        np.float64(1.0000000000778544)  relative error 1.79e-11  (model agrees)
+   device multiply+sum  np.float64(1.00000000006)  relative error 0.00e+00
+   host NumPy float64   np.float64(1.0000000000599967)  relative error 3.33e-15
+C. [1, 3e-16 x 100000] . [1, 200 x 100000]   (all positive)
+   exact 1.000000006
+   device matmul        np.float64(1.0000000077854319)  relative error 1.79e-09  (model agrees)
+   device multiply+sum  np.float64(1.0000000060000005)  relative error 4.44e-16
+   host NumPy float64   np.float64(1.0000000059999876)  relative error 1.24e-14
+D. the same pattern as rows of a 4 x 256 x 4 product (255 small terms)
+   exact 1.0000000000153
+   device matmul        np.float64(1.0000000000198528)  relative error 4.55e-12  (model agrees)
+   device multiply+sum  np.float64(1.0000000000153)  relative error 0.00e+00
+   host NumPy float64   np.float64(1.0000000000152878)  relative error 1.22e-14
+E. [2^64, -2^64, 256, 0] . [1, 1, 1, 1]   (exact 256; float64 gets it exactly)
+   exact 256.0
+   device matmul        np.float64(0.0)  relative error 1.00e+00  (model agrees)
+   device multiply+sum  np.float64(256.0)  relative error 0.00e+00
+   host NumPy float64   np.float64(256.0)  relative error 0.00e+00
+
+F. error against the exact dot product, in units of 2^-53 * sum|a_k||b_k| (maximum / median over all outputs)
+   entries ~ N(0,1)         device matmul       17.1 /   2.9 | device multiply+sum       36.7 /   3.9 | exact product of the stored operands        5.7 /   1.1 | host NumPy        2.8 /   0.2
+   N(0,1) * 2^U(-10,10)     device matmul      169.7 /   6.2 | device multiply+sum       80.4 /  12.2 | exact product of the stored operands       20.5 /   3.2 | host NumPy        8.0 /   0.9
+   N(0,1) * 2^U(-20,20)     device matmul      814.4 /   8.3 | device multiply+sum      120.8 /  13.4 | exact product of the stored operands       21.1 /   3.7 | host NumPy        7.5 /   1.0
+   N(0,1) * 2^U(-30,30)     device matmul     5282.7 /   7.0 | device multiply+sum       97.1 /  14.7 | exact product of the stored operands       27.2 /   4.1 | host NumPy        7.4 /   1.1
+   N(0,1) * 2^U(-40,40)     device matmul     3611.7 /   9.7 | device multiply+sum       90.7 /  13.5 | exact product of the stored operands       25.1 /   3.8 | host NumPy        5.2 /   0.9
+
+G. signed zero and non-finite values
+   round trip of [-0.0, 0.0, inf, -inf, nan]: [0.0, 0.0, inf, -inf, nan] signbit: [False, False, False, True, False]
+   1/x on device for x = -0.0: -inf | host: -inf
+   3e38 + 3e38, 2e38 * 2, 1e38 * 10 on device: nan nan nan
+   1e19 * 1e19, 1e20 * 1e19, 1e19 * 3.4e19 on device: [1.0000000000000028e+38, nan, 3.400000000000001e+38]
+   (1e-23)^2, (1e-22)^2, (1e-20)^2 on device: [0.0, 0.0, 0.0] | exact 1e-46, 1e-44, 1e-40
